@@ -27,6 +27,7 @@ class Machine:
             Operation.LOAD: self.load,
             Operation.READ: self.read,
             Operation.STORE: self.store,
+            Operation.MIN: self.minimum,
         }
 
     def value_at(self, address: int) -> int:
@@ -47,13 +48,14 @@ class Machine:
         validate_address(address)
         self.memory[address] = self.accumulator
 
+    def minimum(self, address: int) -> None:
+        """Replace the accumulator with the smaller of it and mem[address]."""
+        self.accumulator = min(self.accumulator, self.value_at(address))
+
     def execute(self, program: Iterable[Instruction]) -> None:
         """Execute all instructions through the end of code memory."""
         for index, instruction in enumerate(program, start=1):
-            handler = self.handlers.get(instruction.operation)
-            if handler is None:
-                name = instruction.operation.name
-                raise ValueError(f"instruction {index}: unsupported {name}")
+            handler = self.handlers[instruction.operation]
             try:
                 handler(instruction.operand)
             except ValueError as error:
