@@ -14,7 +14,7 @@ def assembler_parser(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     modes = parser.add_mutually_exclusive_group()
-    modes.add_argument("--test", action="store_true", help="print encoded bytes")
+    modes.add_argument("--test", action="store_true", help="print bytes")
     modes.add_argument("--ir", action="store_true", help="print fields A and B")
     parser.set_defaults(handler=assemble)
 

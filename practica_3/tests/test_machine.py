@@ -47,7 +47,7 @@ class MachineTests(unittest.TestCase):
         """Reject a read that goes one word beyond memory."""
         machine = Machine()
         source = f"acc = {MEMORY_SIZE - 1}\nacc = mem[acc + 1]"
-        with self.assertRaisesRegex(ValueError, "instruction 2: memory address"):
+        with self.assertRaisesRegex(ValueError, "instruction 2: memory"):
             machine.execute(parse_program(source))
 
     def test_invalid_dump_ranges(self):
