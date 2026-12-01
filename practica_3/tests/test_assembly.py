@@ -1,13 +1,11 @@
 """Verify the intermediate representation and input diagnostics."""
 
-import sys
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+from src.assembly import Operation, parse_program
 
-from assembly import Operation, parse_program
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class AssemblyTests(unittest.TestCase):

@@ -1,15 +1,17 @@
 """Check the assembler and interpreter as independent CLI processes."""
 
 import csv
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
-from test_assembly import ROOT
-from test_codec import REFERENCE
 
-CLI = [sys.executable, "-B", str(ROOT / "src" / "cli.py")]
+from tests.test_assembly import ROOT
+from tests.test_codec import REFERENCE
+
+CLI = [sys.executable, "-B", "-m", "src.cli"]
 
 
 def invoke(*arguments: str) -> subprocess.CompletedProcess:
@@ -26,9 +28,8 @@ class CliTests(unittest.TestCase):
 
     def setUp(self):
         """Create paths for disposable machine code and dumps."""
-        folder = tempfile.TemporaryDirectory()
-        self.addCleanup(folder.cleanup)
-        self.directory = Path(folder.name)
+        self.directory = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.directory)
         self.binary = self.directory / "nested" / "program.bin"
         self.dump = self.directory / "nested" / "memory.csv"
 

@@ -4,9 +4,9 @@ import argparse
 import sys
 from pathlib import Path
 
-from assembly import parse_program
-from codec import decode_program, encode
-from machine import Machine, validate_address
+from src.assembly import parse_program
+from src.codec import decode_program, encode
+from src.machine import Machine, validate_address
 
 
 def assembler_parser(parser: argparse.ArgumentParser) -> None:

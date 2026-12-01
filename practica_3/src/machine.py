@@ -4,7 +4,7 @@ import csv
 from collections.abc import Iterable
 from typing import TextIO
 
-from assembly import Instruction, Operation
+from src.assembly import Instruction, Operation
 
 ADDRESS_BITS = Operation.STORE.width
 MEMORY_SIZE = 1 << ADDRESS_BITS

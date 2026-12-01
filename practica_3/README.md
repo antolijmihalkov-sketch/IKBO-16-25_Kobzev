@@ -3,7 +3,7 @@
 Ассемблер и интерпретатор учебной виртуальной машины (УВМ).
 Требуется Python 3.10 или новее. Сторонних зависимостей нет.
 Все команды ниже запускаются из корня проекта. На Windows можно заменить
-`python -B src/cli.py` на `run.bat`, на Linux и macOS — на `sh run.sh`.
+`python -B -m src.cli` на `run.bat`, на Linux и macOS — на `sh run.sh`.
 
 | Путь | Содержимое |
 | --- | --- |
@@ -26,7 +26,7 @@
 | `acc = min(acc, mem[444])` | 29 | 5–26 | Сохранить в аккумуляторе минимум acc и слова по адресу B |
 
 ```text
-python -B src/cli.py assemble --source examples/spec.asm --output output/spec.bin --ir
+python -B -m src.cli assemble --source examples/spec.asm --output output/spec.bin --ir
 ```
 
 Эталонные поля в порядке строк файла: (24, 887), (26, 34), (15, 300),
@@ -41,7 +41,7 @@ python -B src/cli.py assemble --source examples/spec.asm --output output/spec.bi
 каждой команды, обычный запуск выводит только размер файла.
 
 ```text
-python -B src/cli.py assemble --source examples/spec.asm --output output/spec.bin --test
+python -B -m src.cli assemble --source examples/spec.asm --output output/spec.bin --test
 ```
 
 Ожидаемый вывод:
@@ -68,8 +68,8 @@ Size: 16 bytes
 Дамп CSV содержит заголовок `address,value` и обе границы диапазона.
 
 ```text
-python -B src/cli.py assemble --source examples/copy.asm --output output/copy.bin
-python -B src/cli.py run --binary output/copy.bin --dump output/copy.csv --start 200 --end 202
+python -B -m src.cli assemble --source examples/copy.asm --output output/copy.bin
+python -B -m src.cli run --binary output/copy.bin --dump output/copy.csv --start 200 --end 202
 ```
 
 Слова 7, 11, 19 из ячеек 100–102 появляются в ячейках 200–202.
@@ -81,8 +81,8 @@ python -B src/cli.py run --binary output/copy.bin --dump output/copy.csv --start
 191 и 100 в ячейки 200 и 201.
 
 ```text
-python -B src/cli.py assemble --source examples/min.asm --output output/min.bin
-python -B src/cli.py run --binary output/min.bin --dump output/min.csv --start 200 --end 201
+python -B -m src.cli assemble --source examples/min.asm --output output/min.bin
+python -B -m src.cli run --binary output/min.bin --dump output/min.csv --start 200 --end 201
 ```
 
 ## Этап 5. Поэлементный минимум с числом 191
@@ -97,8 +97,8 @@ python -B src/cli.py run --binary output/min.bin --dump output/min.csv --start 2
 | `vector-3.asm` | 191, 7, 210, 190, 999, 0, 191, 42 | 191, 7, 191, 190, 191, 0, 191, 42 |
 
 ```text
-python -B src/cli.py assemble --source examples/vector-3.asm --output output/vector-3.bin
-python -B src/cli.py run --binary output/vector-3.bin --dump output/vector-3.csv --start 200 --end 207
+python -B -m src.cli assemble --source examples/vector-3.asm --output output/vector-3.bin
+python -B -m src.cli run --binary output/vector-3.bin --dump output/vector-3.csv --start 200 --end 207
 ```
 
 Для остальных запусков замените `vector-3` на `vector-1` или `vector-2`.
@@ -108,15 +108,18 @@ python -B src/cli.py run --binary output/vector-3.bin --dump output/vector-3.csv
 ## Тесты и история
 
 ```text
-python -B -m unittest discover -s tests -v
+python -B -m unittest discover -s tests -t . -v
+python -B -m pylint src tests run.py
 git log --reverse --oneline
 ```
 
+Для проверки исходников нужно отдельно установить Pylint.
+
 Тесты сравнивают поля и байты с эталоном, проверяют копирование массива,
 отдельную операцию min и итоговый CSV каждого вектора через CLI.
-История Git состоит из пяти коммитов по этапам. Если проект получен
+В истории Git есть по одному коммиту на каждый этап и исправление импортов. Если проект получен
 как ZIP, историю можно восстановить из отдельного файла Git bundle:
 
 ```text
-git clone -b main practice-03-variant-13.bundle practice-03-variant-13
+git clone -b main practice-03-variant-13.bundle practica_3
 ```

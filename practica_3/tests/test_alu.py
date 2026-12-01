@@ -1,7 +1,8 @@
 """Verify the minimum operation and its memory result."""
 
 import unittest
-from test_machine import execute_example
+
+from tests.test_machine import execute_example
 
 
 class AluTests(unittest.TestCase):

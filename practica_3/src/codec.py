@@ -2,7 +2,7 @@
 
 from collections.abc import Iterator
 
-from assembly import Instruction, Operation
+from src.assembly import Instruction, Operation
 
 INSTRUCTION_BYTES = 4
 OPCODE_BITS = 5

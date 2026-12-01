@@ -2,11 +2,11 @@
 
 import io
 import unittest
-from test_assembly import ROOT
 
-from assembly import parse_program
-from codec import decode_program, encode
-from machine import MEMORY_SIZE, Machine
+from src.assembly import parse_program
+from src.codec import decode_program, encode
+from src.machine import MEMORY_SIZE, Machine
+from tests.test_assembly import ROOT
 
 
 def execute_example(filename: str) -> Machine:

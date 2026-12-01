@@ -1,10 +1,10 @@
 """Verify the machine code against the published byte sequences."""
 
 import unittest
-from test_assembly import ROOT
 
-from assembly import parse_program
-from codec import decode_program, encode
+from src.assembly import parse_program
+from src.codec import decode_program, encode
+from tests.test_assembly import ROOT
 
 REFERENCE = bytes.fromhex("F8 6E 00 00 5A 04 00 00 8F 25 00 00 9D 37 00 00")
 
