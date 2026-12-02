@@ -1,5 +1,15 @@
 __pycache__/
 *.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+*.zip
+*.tar
+*.tar.gz
+*.7z
 .vscode/
 .idea/
 venv/

@@ -1,5 +1,3 @@
 ls
-cd ../multi_vfs
-ls
-head a.txt
+head file1.txt
 history

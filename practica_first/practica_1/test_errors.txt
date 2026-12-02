@@ -1,3 +1,4 @@
 abracadabra
 cd non_existent_folder
+cd ..
 head non_existent_file.txt
